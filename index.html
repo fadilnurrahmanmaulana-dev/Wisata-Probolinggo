@@ -3,13 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Pesona Probolinggo Lengkap</title>
+    <title>Probolinggo: Official Guide</title>
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;500;700;800&display=swap" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
     
     <style>
-        /* --- TAMPILAN --- */
+        /* --- STYLE SYSTEM --- */
         :root {
             --bg: #f8fafc; --card: #ffffff; --text: #0f172a; --muted: #64748b;
             --primary: #0ea5e9; --accent: #f43f5e; --gold: #f59e0b;
@@ -19,73 +19,77 @@
             --primary: #38bdf8;
         }
         * { margin: 0; padding: 0; box-sizing: border-box; transition: all 0.3s ease; font-family: 'Outfit', sans-serif; }
-        body { background: var(--bg); color: var(--text); padding-bottom: 100px; overflow-x: hidden; }
+        body { background: var(--bg); color: var(--text); padding-bottom: 100px; overflow-x: hidden; line-height: 1.6; }
 
         /* CAROUSEL */
         .hero { position: relative; width: 100%; height: 60vh; overflow: hidden; background: #000; border-bottom-left-radius: 40px; border-bottom-right-radius: 40px; box-shadow: 0 10px 20px rgba(0,0,0,0.2); }
-        .slide { position: absolute; inset: 0; background-size: cover; background-position: center; opacity: 0; visibility: hidden; transition: 1s; transform: scale(1); }
+        .slide { position: absolute; inset: 0; background-size: cover; background-position: center; opacity: 0; visibility: hidden; transition: 1s cubic-bezier(0.4, 0, 0.2, 1); transform: scale(1); }
         .slide.active { opacity: 1; visibility: visible; transform: scale(1.05); z-index: 1; }
         .slide::before { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,0.8), rgba(0,0,0,0.2)); }
-        .slide-content { position: absolute; bottom: 50px; left: 0; width: 100%; text-align: center; z-index: 2; color: white; padding: 20px; }
-        .slide h1 { font-size: 2.5rem; font-weight: 800; text-shadow: 0 4px 10px rgba(0,0,0,0.8); margin-bottom: 5px; }
+        .slide-content { position: absolute; bottom: 60px; left: 0; width: 100%; text-align: center; z-index: 2; color: white; padding: 20px; }
+        .slide h1 { font-size: 2.5rem; font-weight: 800; text-shadow: 0 4px 15px rgba(0,0,0,0.8); margin-bottom: 10px; }
         
         .nav-btn { position: absolute; top: 50%; transform: translateY(-50%); z-index: 100; width: 50px; height: 50px; border-radius: 50%; background: rgba(255,255,255,0.2); border: 1px solid rgba(255,255,255,0.5); color: white; font-size: 1.5rem; display: flex; align-items: center; justify-content: center; cursor: pointer; backdrop-filter: blur(5px); }
         .prev { left: 20px; } .next { right: 20px; }
 
         /* MENU & SEARCH */
         .container { max-width: 1200px; margin: 0 auto; padding: 20px; }
-        .search-box { position: relative; margin: -40px auto 20px; max-width: 800px; z-index: 20; }
-        .search-box input { width: 100%; padding: 18px 50px 18px 25px; border-radius: 50px; border: none; font-size: 1rem; box-shadow: 0 10px 25px rgba(0,0,0,0.1); outline: none; background: var(--card); color: var(--text); }
-        .voice-btn { position: absolute; right: 20px; top: 50%; transform: translateY(-50%); color: var(--primary); font-size: 1.2rem; cursor: pointer; }
+        .search-box { position: relative; margin: -45px auto 25px; max-width: 800px; z-index: 20; }
+        .search-box input { width: 100%; padding: 20px 60px 20px 30px; border-radius: 50px; border: none; font-size: 1.1rem; box-shadow: 0 15px 35px rgba(0,0,0,0.1); outline: none; background: var(--card); color: var(--text); }
+        .voice-btn { position: absolute; right: 25px; top: 50%; transform: translateY(-50%); color: var(--primary); font-size: 1.4rem; cursor: pointer; }
 
-        .cat-scroll { display: flex; gap: 10px; overflow-x: auto; padding-bottom: 15px; margin-bottom: 20px; scrollbar-width: none; }
-        .cat-btn { padding: 10px 20px; background: var(--card); border-radius: 50px; font-weight: 600; cursor: pointer; white-space: nowrap; display: flex; align-items: center; gap: 8px; border: 1px solid transparent; box-shadow: 0 2px 10px rgba(0,0,0,0.05); color: var(--text); }
+        .cat-scroll { display: flex; gap: 12px; overflow-x: auto; padding-bottom: 15px; margin-bottom: 20px; scrollbar-width: none; }
+        .cat-btn { padding: 10px 24px; background: var(--card); border-radius: 50px; font-weight: 600; cursor: pointer; white-space: nowrap; display: flex; align-items: center; gap: 8px; border: 1px solid transparent; box-shadow: 0 4px 10px rgba(0,0,0,0.05); color: var(--text); font-size: 0.9rem; }
         .cat-btn.active { background: var(--primary); color: white; border-color: var(--primary); }
 
         /* GRID */
-        .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; }
-        .card { background: var(--card); border-radius: 20px; overflow: hidden; box-shadow: 0 4px 10px rgba(0,0,0,0.05); cursor: pointer; position: relative; transition: transform 0.3s; }
-        .card:hover { transform: translateY(-5px); box-shadow: 0 15px 30px rgba(0,0,0,0.1); }
-        .card-img { width: 100%; height: 200px; object-fit: cover; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 25px; }
+        .card { background: var(--card); border-radius: 24px; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.05); cursor: pointer; position: relative; transition: transform 0.3s; }
+        .card:hover { transform: translateY(-8px); box-shadow: 0 20px 40px rgba(0,0,0,0.1); }
+        .card-img { width: 100%; height: 220px; object-fit: cover; }
         
-        .badge { position: absolute; top: 15px; left: 15px; padding: 5px 12px; border-radius: 20px; font-size: 0.7rem; font-weight: 800; color: white; text-transform: uppercase; z-index: 5; }
+        .badge { position: absolute; top: 15px; left: 15px; padding: 6px 14px; border-radius: 30px; font-size: 0.7rem; font-weight: 800; color: white; text-transform: uppercase; z-index: 5; box-shadow: 0 4px 10px rgba(0,0,0,0.2); }
         .bg-alam { background: #0ea5e9; } .bg-budaya { background: #8b5cf6; } .bg-kuliner { background: #f97316; } 
         .bg-belanja { background: #d97706; } .bg-pantai { background: #06b6d4; } .bg-seru { background: #ef4444; }
 
-        .love-btn { position: absolute; top: 15px; right: 15px; width: 35px; height: 35px; background: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #ccc; font-size: 1.2rem; z-index: 10; cursor: pointer; box-shadow: 0 3px 10px rgba(0,0,0,0.2); transition: 0.2s; }
-        .love-btn.active { color: #ef4444; }
+        .love-btn { position: absolute; top: 15px; right: 15px; width: 40px; height: 40px; background: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #ccc; font-size: 1.3rem; z-index: 10; cursor: pointer; box-shadow: 0 4px 10px rgba(0,0,0,0.2); transition: 0.2s; }
+        .love-btn.active { color: #ef4444; transform: scale(1.1); }
 
         .card-body { padding: 20px; }
-        .card-title { font-size: 1.1rem; font-weight: 700; margin-bottom: 5px; }
+        .card-title { font-size: 1.2rem; font-weight: 700; margin-bottom: 5px; line-height: 1.3; }
         .card-meta { display: flex; justify-content: space-between; align-items: center; font-size: 0.9rem; color: var(--muted); margin-top: 10px; }
-        .price { font-weight: 800; color: var(--primary); }
+        .price { font-weight: 800; color: var(--primary); font-size: 1.1rem; }
 
         /* MODAL */
-        .modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.9); z-index: 1000; display: none; justify-content: center; align-items: center; padding: 20px; backdrop-filter: blur(5px); }
-        .modal-box { background: var(--card); width: 100%; max-width: 800px; border-radius: 25px; overflow: hidden; max-height: 90vh; overflow-y: auto; display: flex; flex-direction: column; position: relative; animation: zoomIn 0.3s; }
+        .modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.8); z-index: 1000; display: none; justify-content: center; align-items: center; padding: 20px; backdrop-filter: blur(8px); }
+        .modal-box { background: var(--card); width: 100%; max-width: 850px; border-radius: 30px; overflow: hidden; max-height: 90vh; overflow-y: auto; display: flex; flex-direction: column; position: relative; animation: zoomIn 0.3s; }
         @keyframes zoomIn { from { transform: scale(0.95); } to { transform: scale(1); } }
         
-        .modal-img { width: 100%; height: 300px; object-fit: cover; }
-        .close-modal { position: absolute; top: 20px; right: 20px; width: 40px; height: 40px; background: white; border-radius: 50%; border: none; font-size: 1.5rem; cursor: pointer; z-index: 20; box-shadow: 0 5px 15px rgba(0,0,0,0.3); color: #333; display:flex; align-items:center; justify-content:center; }
+        .modal-img { width: 100%; height: 350px; object-fit: cover; }
+        .close-modal { position: absolute; top: 20px; right: 20px; width: 45px; height: 45px; background: white; border-radius: 50%; border: none; font-size: 1.5rem; cursor: pointer; z-index: 20; box-shadow: 0 5px 15px rgba(0,0,0,0.2); color: #333; display:flex; align-items:center; justify-content:center; }
         
-        .modal-content { padding: 30px; }
-        .info-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 20px 0; }
-        .stat-box { background: var(--bg); padding: 10px; border-radius: 15px; text-align: center; }
-        .stat-box i { font-size: 1.5rem; color: var(--primary); display: block; margin-bottom: 5px; }
-        .stat-box b { display: block; font-size: 0.9rem; margin-top: 3px; color: var(--text); }
-
-        .desc-text { line-height: 1.8; color: var(--muted); text-align: justify; margin-bottom: 25px; white-space: pre-line; }
-        .price-tbl { width: 100%; border-collapse: collapse; margin-bottom: 20px; font-size: 0.9rem; }
-        .price-tbl td { padding: 10px 0; border-bottom: 1px solid #eee; color: var(--text); }
+        .modal-content { padding: 35px; }
+        .info-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; margin: 20px 0; }
+        .stat-box { background: var(--bg); padding: 15px; border-radius: 15px; text-align: center; border: 1px solid rgba(0,0,0,0.05); }
+        .stat-box i { font-size: 1.6rem; color: var(--primary); display: block; margin-bottom: 5px; }
+        .stat-box b { display: block; font-size: 0.95rem; margin-top: 5px; color: var(--text); font-weight: 700; }
+        
+        .desc-text { line-height: 1.8; color: var(--muted); text-align: justify; margin-bottom: 30px; font-size: 1rem; white-space: pre-line; }
+        .price-tbl { width: 100%; border-collapse: collapse; margin-bottom: 20px; font-size: 0.95rem; }
+        .price-tbl td { padding: 15px 0; border-bottom: 1px solid #eee; color: var(--text); }
         .price-tbl td:last-child { text-align: right; font-weight: 800; }
 
+        .map-btn { display: block; width: 100%; padding: 15px; background: var(--primary); color: white; text-align: center; border-radius: 15px; text-decoration: none; font-weight: bold; font-size: 1.1rem; margin-top: 20px; transition: 0.3s; }
+        .map-btn:hover { opacity: 0.9; transform: translateY(-3px); }
+
         /* TOAST */
-        #toast { visibility: hidden; min-width: 250px; background-color: #333; color: #fff; text-align: center; border-radius: 50px; padding: 16px; position: fixed; z-index: 2000; left: 50%; bottom: 30px; transform: translateX(-50%); font-size: 0.9rem; box-shadow: 0 5px 15px rgba(0,0,0,0.3); opacity: 0; transition: 0.3s; }
+        #toast { visibility: hidden; min-width: 250px; background-color: #333; color: #fff; text-align: center; border-radius: 50px; padding: 16px; position: fixed; z-index: 2000; left: 50%; bottom: 30px; transform: translateX(-50%); font-size: 0.9rem; box-shadow: 0 10px 30px rgba(0,0,0,0.3); opacity: 0; transition: 0.3s; font-weight: 600; }
         #toast.show { visibility: visible; opacity: 1; bottom: 50px; }
 
         /* FAB */
         .fab-wrap { position: fixed; bottom: 30px; right: 30px; z-index: 90; display: flex; flex-direction: column; gap: 15px; }
-        .fab { width: 50px; height: 50px; border-radius: 50%; background: var(--text); color: var(--bg); border: none; font-size: 1.2rem; cursor: pointer; box-shadow: 0 5px 15px rgba(0,0,0,0.3); }
+        .fab { width: 55px; height: 55px; border-radius: 50%; background: var(--text); color: var(--bg); border: none; font-size: 1.3rem; cursor: pointer; box-shadow: 0 10px 20px rgba(0,0,0,0.2); transition: 0.2s; }
+        .fab:hover { transform: scale(1.1); }
     </style>
 </head>
 <body>
@@ -94,7 +98,7 @@
 
     <div class="fab-wrap">
         <button class="fab" id="themeBtn"><i class="ri-moon-line"></i></button>
-        <button class="fab" onclick="window.scrollTo(0,0)"><i class="ri-arrow-up-line"></i></button>
+        <button class="fab" onclick="window.scrollTo({top:0, behavior:'smooth'})"><i class="ri-arrow-up-line"></i></button>
     </div>
 
     <div class="hero" id="carousel">
@@ -104,19 +108,19 @@
 
     <div class="container">
         <div class="search-box">
-            <input type="text" class="search-input" id="search" placeholder="Cari Wisata...">
+            <input type="text" class="search-input" id="search" placeholder="Cari Wisata, Kuliner, Batik...">
             <i class="ri-mic-line voice-btn" id="voiceBtn"></i>
         </div>
 
         <div class="cat-scroll">
             <div class="cat-btn active" data-c="all"><i class="ri-apps-2-line"></i> Semua</div>
             <div class="cat-btn" data-c="fav"><i class="ri-heart-3-line"></i> Favorit</div>
-            <div class="cat-btn" data-c="alam"><i class="ri-landscape-line"></i> Alam</div>
-            <div class="cat-btn" data-c="seru"><i class="ri-riding-line"></i> Seru</div>
-            <div class="cat-btn" data-c="pantai"><i class="ri-sailboat-line"></i> Pantai</div>
-            <div class="cat-btn" data-c="budaya"><i class="ri-mask-line"></i> Budaya</div>
             <div class="cat-btn" data-c="kuliner"><i class="ri-restaurant-2-line"></i> Kuliner</div>
             <div class="cat-btn" data-c="belanja"><i class="ri-shopping-bag-3-line"></i> Batik</div>
+            <div class="cat-btn" data-c="budaya"><i class="ri-mask-line"></i> Budaya</div>
+            <div class="cat-btn" data-c="alam"><i class="ri-landscape-line"></i> Alam</div>
+            <div class="cat-btn" data-c="pantai"><i class="ri-sailboat-line"></i> Pantai</div>
+            <div class="cat-btn" data-c="seru"><i class="ri-riding-line"></i> Seru</div>
         </div>
 
         <div class="grid" id="gridArea"></div>
@@ -136,28 +140,54 @@
                     <div class="stat-box"><i class="ri-sun-line"></i><small>Cuaca</small><b id="mWeather">Cerah</b></div>
                 </div>
 
-                <h3 style="margin-bottom:10px;">Deskripsi Lengkap</h3>
+                <h3 style="margin-bottom:10px;">Tentang Destinasi</h3>
                 <p id="mDesc" class="desc-text">...</p>
 
-                <h3 style="margin-bottom:10px;">Informasi Harga</h3>
+                <h3 style="margin-bottom:10px;">Rincian Biaya</h3>
                 <table class="price-tbl">
                     <tr><td><span id="lbl_main">Tiket/Harga</span></td><td id="t_main">-</td></tr>
                     <tr><td>Parkir Motor</td><td id="t_bike">-</td></tr>
                     <tr><td>Parkir Mobil</td><td id="t_car">-</td></tr>
                 </table>
+
+                <a href="#" id="btnMap" target="_blank" class="map-btn"><i class="ri-direction-fill"></i> Buka Rute di Google Maps</a>
             </div>
         </div>
     </div>
 
     <script>
-        // === DATABASE LENGKAP (TERMASUK BROMO BARU) ===
+        // === DATABASE LENGKAP ===
         const db = [
-            // --- IKON UTAMA (BARU) ---
+            // --- KULINER (5 ITEM) ---
             { 
-                id: 0, name: "Gunung Bromo", cat: "alam", loc: "Sukapura", lat: -7.942, lng: 112.953, 
-                price: 220000, open: "24 Jam", t_main: "Rp 220.000", t_bike: "Rp 5k", t_car: "Rp 10k", 
-                img: "download (25).jpeg", // FOTO BARU BROMO
-                desc: "Gunung Bromo adalah ikon pariwisata dunia di Probolinggo. Nikmati keindahan Golden Sunrise, Lautan Pasir Berbisik, dan Kawah Bromo yang aktif. Tempat ini juga sakral bagi suku Tengger." 
+                id: 21, name: "Soto Kraksaan", cat: "kuliner", loc: "Kraksaan", lat: -7.76, lng: 113.4, 
+                price: 15000, open: "07:00-21:00", t_main: "Rp 15.000/porsi", t_bike: "Gratis", t_car: "Gratis", 
+                img: "soto-ayam.jpg", 
+                desc: "Soto Kraksaan memiliki ciri khas kuah santan yang kental dan gurih, berbeda dari soto bening pada umumnya. Kuahnya dimasak dengan rempah pilihan yang menghasilkan rasa 'medok'. Daging ayam kampung jantan yang disuwir tebal memberikan tekstur yang nikmat. Penyajiannya dilengkapi dengan irisan kentang kukus, kerupuk udang, dan koya kelapa sangrai yang menjadi kunci kelezatannya. Wajib dicoba dengan sambal pedas dan perasan jeruk nipis!" 
+            },
+            { 
+                id: 12, name: "Rawon Nguling", cat: "kuliner", loc: "Nguling", lat: -7.7, lng: 113.08, 
+                price: 30000, open: "06:00-22:00", t_main: "Rp 30.000/porsi", t_bike: "Rp 2k", t_car: "Rp 5k", 
+                img: "download (2).jpeg", 
+                desc: "Legenda kuliner Jawa Timur yang tak boleh dilewatkan. Rawon Nguling terkenal dengan kuah hitam pekatnya yang berasal dari kluwek berkualitas tinggi. Meskipun pekat, kuahnya tidak terlalu berlemak (tidak 'ngendal') sehingga terasa segar di tenggorokan. Potongan daging sapinya besar-besar namun sangat empuk hingga lumer di mulut. Disajikan dengan nasi hangat, tauge pendek mentah yang renyah, telur asin, dan sambal terasi yang pedas." 
+            },
+            { 
+                id: 13, name: "Kepiting Olok", cat: "kuliner", loc: "Pesisir", lat: -7.73, lng: 113.22, 
+                price: 50000, open: "10:00-21:00", t_main: "Rp 50.000/porsi", t_bike: "Rp 2k", t_car: "Rp 5k", 
+                img: "download (1).jpeg", 
+                desc: "Hidangan seafood unik khas Probolinggo. 'Olok' adalah sebutan untuk kepiting muda yang cangkangnya masih lunak. Kepiting ini diolah dengan cara dikukus atau dimasak dengan bumbu kare pedas gurih. Karena cangkangnya lunak, Anda bisa memakan hampir seluruh bagian kepiting tanpa perlu repot mengupas. Sensasi rasa manis daging kepiting berpadu sempurna dengan bumbu rempah." 
+            },
+            { 
+                id: 14, name: "Nasi Glepungan", cat: "kuliner", loc: "Kota", lat: -7.75, lng: 113.2, 
+                price: 12000, open: "06:00-14:00", t_main: "Rp 12.000/porsi", t_bike: "Gratis", t_car: "Gratis", 
+                img: "download (3).jpeg", 
+                desc: "Kuliner tradisional 'ndeso' yang otentik. Nasi Glepungan adalah campuran nasi putih dan nasi jagung yang ditumbuk kasar (glepung), memberikan tekstur yang unik di lidah. Disajikan dengan lauk pauk sederhana namun nikmat: ikan asin goreng, sayur lodeh terong/tahu, urap-urap sayur segar, dan sambal terasi yang pedas nendang." 
+            },
+            { 
+                id: 15, name: "Ketan Kratok", cat: "kuliner", loc: "Alun-alun", lat: -7.75, lng: 113.21, 
+                price: 5000, open: "Pagi", t_main: "Rp 5.000/porsi", t_bike: "Gratis", t_car: "Gratis", 
+                img: "download (4).jpeg", 
+                desc: "Menu sarapan manis gurih favorit warga lokal. Terdiri dari beras ketan yang dikukus bersama kacang koro (kratok) hingga pulen. Disajikan dengan taburan parutan kelapa muda yang gurih dan disiram dengan 'juruh' (gula merah cair) yang manis legit. Sangat cocok dinikmati selagi hangat di pagi hari." 
             },
 
             // --- SERU & PANTAI ---
@@ -165,84 +195,158 @@
                 id: 16, name: "BeeJay Bakau Resort (BJBR)", cat: "seru", loc: "Mayangan", lat: -7.74, lng: 113.22, 
                 price: 60000, open: "08:00-22:00", t_main: "Rp 60.000", t_bike: "Rp 3k", t_car: "Rp 5k", 
                 img: "download (23).jpeg", 
-                desc: "Wisata hutan bakau modern dengan ikon Kuda Troya raksasa. Sangat indah saat malam hari." 
+                desc: "Destinasi ekowisata hutan bakau premium yang mengubah hutan bakau liar menjadi tempat rekreasi modern. Ikon utamanya adalah patung 'Kuda Troya' raksasa dari kayu yang megah. Pengunjung dapat berjalan santai di atas jembatan kayu ('Cycling Track') yang membelah hutan bakau yang asri. Saat malam hari, tempat ini berubah menjadi sangat romantis dengan lampu-lampu hias warna-warni yang memantul di air laut." 
             },
             { 
                 id: 17, name: "Songa Adventure", cat: "seru", loc: "Tiris", lat: -7.9, lng: 113.4, 
                 price: 250000, open: "08:00-16:00", t_main: "Rp 250.000", t_bike: "Gratis", t_car: "Gratis", 
                 img: "download (22).jpeg", 
-                desc: "Wisata arung jeram (rafting) di Sungai Pekalen yang menantang." 
+                desc: "Wisata arung jeram (rafting) kelas dunia di Sungai Pekalen. Sungai ini memiliki arus yang deras dan menantang dengan puluhan jeram grade 2-3. Keistimewaan utamanya adalah pemandangan alam yang dilewati: tebing batu tinggi, air terjun tirai yang jatuh langsung ke sungai, dan gua kelelawar alami. Pengalaman memacu adrenalin yang tak terlupakan!" 
             },
             { 
                 id: 18, name: "Paiton Cottage", cat: "pantai", loc: "Paiton", lat: -7.71, lng: 113.56, 
                 price: 300000, open: "24 Jam", t_main: "Inap Rp 300k", t_bike: "Gratis", t_car: "Gratis", 
                 img: "download (20).jpeg", 
-                desc: "Penginapan nyaman di tepi pantai dengan pemandangan laut malam." 
+                desc: "Resort tepi pantai yang menawarkan kenyamanan dan pemandangan spektakuler. Saat malam hari, Anda bisa menyaksikan kemegahan lampu-lampu dari kompleks PLTU Paiton yang tampak seperti kota futuristik di kejauhan. Fasilitas lengkap, cocok untuk staycation bersama keluarga." 
             },
             { 
                 id: 19, name: "Bermi Eco Park", cat: "seru", loc: "Krucil", lat: -7.93, lng: 113.52, 
                 price: 5000, open: "08:00-16:00", t_main: "Rp 5.000", t_bike: "Rp 2k", t_car: "Rp 5k", 
                 img: "download (21).jpeg", 
-                desc: "Taman rekreasi keluarga di dataran tinggi yang sejuk." 
+                desc: "Taman wisata keluarga di dataran tinggi Krucil dengan udara yang sangat sejuk. Menawarkan taman bunga warna-warni yang tertata rapi, jembatan lengkung merah ikonik di atas kolam, dan wahana permainan air. Tempat yang sempurna untuk piknik santai." 
             },
             { 
                 id: 20, name: "Padang Savana Duta", cat: "pantai", loc: "Paiton", lat: -7.72, lng: 113.51, 
                 price: 0, open: "24 Jam", t_main: "Gratis", t_bike: "Rp 2k", t_car: "Rp 5k", 
                 img: "download (16).jpeg", 
-                desc: "Hamparan rumput hijau luas yang fotogenik." 
+                desc: "Hamparan rumput hijau luas di kawasan Pantai Duta yang mengingatkan pada savana di Afrika atau Taman Nasional Baluran. Dengan latar belakang pepohonan cemara dan langit biru, tempat ini menjadi spot favorit para fotografer untuk sesi pre-wedding atau sekadar berburu foto estetik, terutama saat senja." 
             },
             { 
                 id: 21, name: "Pantai Bentar", cat: "pantai", loc: "Gending", lat: -7.7, lng: 113.3, 
                 price: 10000, open: "08:00-17:00", t_main: "Rp 10.000", t_bike: "Rp 3k", t_car: "Rp 5k", 
                 img: "download (18).jpeg", 
-                desc: "Pantai wisata dengan jembatan kayu panjang." 
+                desc: "Pantai wisata populer dengan jembatan kayu panjang yang menjorok ke tengah laut. Pada bulan Januari hingga Maret, perairan ini sering disinggahi kawanan Hiu Paus (Whale Shark) yang bermigrasi, fenomena langka yang bisa disaksikan dari perahu." 
             },
             { 
                 id: 22, name: "Bumi Harmoni", cat: "seru", loc: "Lumbang", lat: -7.83, lng: 113.05, 
                 price: 15000, open: "08:00-17:00", t_main: "Rp 15.000", t_bike: "Rp 5k", t_car: "Rp 10k", 
                 img: "download (24).jpeg", 
-                desc: "Area outbound dan camping ground yang asri." 
+                desc: "Kawasan wisata alam untuk kegiatan outbound dan camping. Dikelilingi pepohonan rindang, suasananya sangat asri dan tenang, jauh dari kebisingan kota. Menyediakan fasilitas lengkap untuk gathering komunitas atau kemah sekolah." 
             },
             { 
                 id: 23, name: "Gili Ketapang", cat: "pantai", loc: "Sumberasih", lat: -7.67, lng: 113.25, 
                 price: 100000, open: "06:00-17:00", t_main: "Rp 100k", t_bike: "Rp 10k", t_car: "Rp 20k", 
                 img: "download (19).jpeg", 
-                desc: "Pulau pasir putih surga snorkeling." 
+                desc: "Pulau kecil berpasir putih di tengah Selat Madura yang dijuluki 'Maldives'-nya Jawa Timur. Air lautnya jernih dengan gradasi biru toska. Aktivitas wajib di sini adalah snorkeling, melihat terumbu karang indah dan ikan Nemo (Clownfish). Pulau ini juga memiliki pantai yang bersih." 
             },
             { 
                 id: 24, name: "Pantai Duta", cat: "pantai", loc: "Paiton", lat: -7.72, lng: 113.5, 
                 price: 10000, open: "08:00-17:00", t_main: "Rp 10.000", t_bike: "Rp 2k", t_car: "Rp 5k", 
                 img: "download (17).jpeg", 
-                desc: "Pantai dengan hutan cemara udang yang rimbun." 
+                desc: "Pantai Duta menawarkan perpaduan wisata pantai dan hutan konservasi. Terdapat ribuan pohon cemara udang dan mangrove yang membuat suasana sangat teduh. Lokasi ini sangat populer di sore hari untuk menikmati matahari terbenam (sunset) yang memantul indah di air laut." 
             },
 
             // --- ALAM ---
-            { id: 6, name: "Air Terjun Madakaripura", cat: "alam", loc: "Lumbang", lat: -7.85, lng: 113.0, price: 20000, open: "07:00-16:00", t_main: "Rp 20.000", t_bike: "Rp 5k", t_car: "Rp 10k", img: "madakaripura-waterfall.jpg", desc: "Air terjun tertinggi di Pulau Jawa dengan tebing melingkar." },
-            { id: 7, name: "Air Terjun Jaran Goyang", cat: "alam", loc: "Krucil", lat: -7.96, lng: 113.48, price: 5000, open: "07:00-16:00", t_main: "Rp 5.000", t_bike: "Rp 2k", t_car: "Rp 5k", img: "download (13).jpeg", desc: "Air terjun dengan taman buatan yang asri." },
-            { id: 8, name: "Danau Taman Hidup", cat: "alam", loc: "Krucil", lat: -7.95, lng: 113.5, price: 10000, open: "07:00-16:00", t_main: "Rp 10.000", t_bike: "Rp 5k", t_car: "Rp 10k", img: "download (11).jpeg", desc: "Danau purba di lereng Argopuro dengan dermaga kayu ikonik." },
-            { id: 9, name: "Ranu Agung", cat: "alam", loc: "Tiris", lat: -7.98, lng: 113.3, price: 5000, open: "07:00-17:00", t_main: "Rp 5.000", t_bike: "Rp 3k", t_car: "Rp 10k", img: "download (12).jpeg", desc: "Danau vulkanik dengan dinding tebing batu yang megah." },
-            { id: 10, name: "Sungai Triban", cat: "alam", loc: "Tiris", lat: -7.97, lng: 113.38, price: 5000, open: "07:00-16:00", t_main: "Rp 5.000", t_bike: "Rp 2k", t_car: "Rp 5k", img: "download (10).jpeg", desc: "Sungai jernih dengan bebatuan besar alami." },
+            { 
+                id: 0, name: "Gunung Bromo", cat: "alam", loc: "Sukapura", lat: -7.942, lng: 112.953, 
+                price: 220000, open: "24 Jam", t_main: "Rp 220.000", t_bike: "Rp 5k", t_car: "Rp 10k", 
+                img: "download (25).jpeg", 
+                desc: "Gunung Bromo adalah ikon pariwisata dunia yang tak tertandingi. Nikmati petualangan Jeep Hartop membelah kabut pagi menuju Penanjakan untuk menyaksikan 'Golden Sunrise'. Rasakan sensasi berada di planet lain saat menyeberangi Lautan Pasir Berbisik dan mendaki kawah aktif yang bergemuruh. Tempat ini juga merupakan tanah suci bagi Suku Tengger." 
+            },
+            { 
+                id: 6, name: "Air Terjun Madakaripura", cat: "alam", loc: "Lumbang", lat: -7.85, lng: 113.0, 
+                price: 20000, open: "07:00-16:00", t_main: "Rp 20.000", t_bike: "Rp 5k", t_car: "Rp 10k", 
+                img: "madakaripura-waterfall.jpg", 
+                desc: "Air terjun tertinggi di Pulau Jawa (200m) yang memiliki aura magis. Terletak di ujung lembah sempit, air terjun ini dikelilingi oleh tebing melingkar yang menyerupai tabung raksasa. Air menetes dari segala sisi tebing hijau, menciptakan tirai air abadi. Dipercaya sebagai tempat moksa Mahapatih Gajah Mada." 
+            },
+            { 
+                id: 7, name: "Air Terjun Jaran Goyang", cat: "alam", loc: "Krucil", lat: -7.96, lng: 113.48, 
+                price: 5000, open: "07:00-16:00", t_main: "Rp 5.000", t_bike: "Rp 2k", t_car: "Rp 5k", 
+                img: "download (13).jpeg", 
+                desc: "Terletak di Desa Guyangan, air terjun ini memiliki nama yang unik yang diambil dari mitos lokal 'Jaran Goyang'. Kawasan ini telah ditata dengan sangat apik menjadi taman wisata keluarga. Selain menikmati air terjun alami, pengunjung bisa berenang di kolam renang buatan yang airnya langsung dari sumber mata air pegunungan yang segar dan dingin." 
+            },
+            { 
+                id: 8, name: "Danau Taman Hidup", cat: "alam", loc: "Krucil", lat: -7.95, lng: 113.5, 
+                price: 10000, open: "07:00-16:00", t_main: "Rp 10.000", t_bike: "Rp 5k", t_car: "Rp 10k", 
+                img: "download (11).jpeg", 
+                desc: "Sebuah danau purba yang tersembunyi di lembah Gunung Argopuro. Tempat ini adalah definisi dari ketenangan sejati. Ikon utamanya adalah sebuah dermaga kayu tua yang memanjang ke tengah danau. Seringkali kabut tebal turun menyelimuti permukaan air, menciptakan pemandangan yang sangat mistis namun indah bak negeri dongeng." 
+            },
+            { 
+                id: 9, name: "Ranu Agung", cat: "alam", loc: "Tiris", lat: -7.98, lng: 113.3, 
+                price: 5000, open: "07:00-17:00", t_main: "Rp 5.000", t_bike: "Rp 3k", t_car: "Rp 10k", 
+                img: "download (12).jpeg", 
+                desc: "Danau vulkanik yang terbentuk dari letusan Gunung Lemongan. Keunikan utamanya adalah dinding tebing batu (Columnar Joint) yang menjulang tinggi mengelilingi danau, mirip dengan formasi batu di Green Canyon. Pemandangannya sangat megah dan eksotis. Pengunjung bisa menyewa rakit bambu tradisional (gethek) untuk berkeliling ke tengah danau dan melihat tebing dari dekat." 
+            },
+            { 
+                id: 10, name: "Sungai Rabunan", cat: "alam", loc: "Tiris", lat: -7.97, lng: 113.38, 
+                price: 5000, open: "07:00-16:00", t_main: "Rp 5.000", t_bike: "Rp 2k", t_car: "Rp 5k", 
+                img: "download (10).jpeg", 
+                desc: "Wisata alam tersembunyi yang menawarkan keindahan sungai dengan air yang sangat jernih dan bebatuan besar yang tersebar di sepanjang alirannya. Dikelilingi oleh pepohonan hijau yang rimbun, tempat ini sangat cocok untuk bermain air atau sekadar duduk santai di atas batu besar mendengarkan gemericik air." 
+            },
 
             // --- BUDAYA ---
-            { id: 1, name: "Tari Glipang", cat: "budaya", loc: "Pendopo", lat: -7.75, lng: 113.21, price: 0, open: "Event", t_main: "Gratis", t_bike: "-", t_car: "-", img: "download (7).jpeg", desc: "Tarian khas Probolinggo dengan gerakan tegas." },
-            { id: 2, name: "Jaran Bodhag", cat: "budaya", loc: "Kota", lat: -7.75, lng: 113.2, price: 0, open: "Event", t_main: "Gratis", t_bike: "-", t_car: "-", img: "download (5).jpeg", desc: "Seni arak-arakan kuda tiruan." },
-            { id: 3, name: "Upacara Kasada", cat: "budaya", loc: "Bromo", lat: -7.94, lng: 112.95, price: 0, open: "Tahunan", t_main: "Tiket TNBTS", t_bike: "Rp 5k", t_car: "Rp 10k", img: "download (8).jpeg", desc: "Upacara adat suku Tengger." },
-            { id: 4, name: "Karapan Sapi Brujul", cat: "budaya", loc: "Mayangan", lat: -7.74, lng: 113.22, price: 0, open: "Event", t_main: "Gratis", t_bike: "Rp 2k", t_car: "Rp 5k", img: "download (6).jpeg", desc: "Balapan sapi di sawah berlumpur." },
-            { id: 5, name: "Petik Laut", cat: "budaya", loc: "Pesisir", lat: -7.73, lng: 113.23, price: 0, open: "Tahunan", t_main: "Gratis", t_bike: "Rp 2k", t_car: "Rp 5k", img: "download (9).jpeg", desc: "Tradisi sedekah laut para nelayan." },
-
-            // --- KULINER ---
-            { id: 21, name: "Soto Kraksaan", cat: "kuliner", loc: "Kraksaan", lat: -7.76, lng: 113.4, price: 15000, open: "07:00-21:00", t_main: "Rp 15.000/porsi", t_bike: "Gratis", t_car: "Gratis", img: "soto-ayam.jpg", desc: "Soto ayam kampung kuah santan." },
-            { id: 12, name: "Rawon Nguling", cat: "kuliner", loc: "Nguling", lat: -7.7, lng: 113.08, price: 30000, open: "06:00-22:00", t_main: "Rp 30.000/porsi", t_bike: "Rp 2k", t_car: "Rp 5k", img: "download (2).jpeg", desc: "Rawon legendaris kuah hitam pekat." },
-            { id: 13, name: "Kepiting Olok", cat: "kuliner", loc: "Pesisir", lat: -7.73, lng: 113.22, price: 50000, open: "10:00-21:00", t_main: "Rp 50.000/porsi", t_bike: "Rp 2k", t_car: "Rp 5k", img: "download (1).jpeg", desc: "Kepiting muda cangkang lunak." },
-            { id: 14, name: "Nasi Glepungan", cat: "kuliner", loc: "Kota", lat: -7.75, lng: 113.2, price: 12000, open: "06:00-14:00", t_main: "Rp 12.000/porsi", t_bike: "Gratis", t_car: "Gratis", img: "download (3).jpeg", desc: "Nasi jagung tumbuk." },
-            { id: 15, name: "Ketan Kratok", cat: "kuliner", loc: "Alun-alun", lat: -7.75, lng: 113.21, price: 5000, open: "Pagi", t_main: "Rp 5.000/porsi", t_bike: "Gratis", t_car: "Gratis", img: "download (4).jpeg", desc: "Ketan dengan kacang koro." },
+            { 
+                id: 1, name: "Tari Glipang", cat: "budaya", loc: "Pendopo", lat: -7.75, lng: 113.21, 
+                price: 0, open: "Event", t_main: "Gratis", t_bike: "-", t_car: "-", 
+                img: "download (7).jpeg", 
+                desc: "Tari Glipang adalah tarian tradisional khas Probolinggo yang sarat makna. Tarian ini menggambarkan kehidupan sehari-hari masyarakat dengan gerakan yang unik: tegas, patah-patah, dan maskulin layaknya seorang prajurit yang sedang berlatih, namun tetap disisipi unsur jenaka. Tarian ini diciptakan oleh Sari Truno sebagai bentuk perlawanan simbolis terhadap penjajah." 
+            },
+            { 
+                id: 2, name: "Jaran Bodhag", cat: "budaya", loc: "Kota", lat: -7.75, lng: 113.2, 
+                price: 0, open: "Event", t_main: "Gratis", t_bike: "-", t_car: "-", 
+                img: "download (5).jpeg", 
+                desc: "Kesenian arak-arakan yang jenaka dan meriah. Jaran Bodhag menampilkan replika kuda berukuran besar yang terbuat dari rotan dan kain, yang digerakkan oleh penari di dalamnya. Kesenian ini telah diakui sebagai Warisan Budaya Tak Benda Indonesia dan sering tampil dalam acara hajatan atau pawai budaya." 
+            },
+            { 
+                id: 3, name: "Upacara Kasada", cat: "budaya", loc: "Bromo", lat: -7.94, lng: 112.95, 
+                price: 0, open: "Tahunan", t_main: "Tiket TNBTS", t_bike: "Rp 5k", t_car: "Rp 10k", 
+                img: "download (8).jpeg", 
+                desc: "Ritual sakral tahunan suku Tengger yang dilaksanakan pada bulan purnama di bulan Kasada. Ribuan masyarakat Tengger mendaki kawah Bromo untuk melarung 'ongkek' yang berisi hasil bumi dan ternak ke dalam kawah sebagai wujud syukur dan persembahan kepada Sang Hyang Widhi serta leluhur." 
+            },
+            { 
+                id: 4, name: "Karapan Sapi Brujul", cat: "budaya", loc: "Mayangan", lat: -7.74, lng: 113.22, 
+                price: 0, open: "Event", t_main: "Gratis", t_bike: "Rp 2k", t_car: "Rp 5k", 
+                img: "download (6).jpeg", 
+                desc: "Tradisi unik yang lahir dari kebiasaan petani Probolinggo. Berbeda dengan Karapan Sapi Madura di tanah kering, Karapan Sapi Brujul digelar di area persawahan yang penuh lumpur dan air, biasanya pasca panen. 'Brujul' adalah alat pembajak sawah. Aksi sapi memacu kecepatan sambil mencipratkan lumpur menjadi tontonan yang sangat seru dan dinanti." 
+            },
+            { 
+                id: 5, name: "Petik Laut", cat: "budaya", loc: "Pesisir", lat: -7.73, lng: 113.23, 
+                price: 0, open: "Tahunan", t_main: "Gratis", t_bike: "Rp 2k", t_car: "Rp 5k", 
+                img: "download (9).jpeg", 
+                desc: "Upacara adat masyarakat nelayan pesisir Probolinggo sebagai ungkapan rasa syukur atas hasil laut yang melimpah. Puluhan perahu nelayan dihias dengan indah dan berlayar beriringan ke tengah laut untuk melarung sesaji. Acara ini biasanya dimeriahkan dengan pesta rakyat." 
+            },
 
             // --- BATIK ---
-            { id: 26, name: "Batik Sulur Pao", cat: "belanja", loc: "Sentra Batik", lat: -7.76, lng: 113.22, price: 135000, open: "08:00-21:00", t_main: "Kain Rp 135k", t_bike: "Gratis", t_car: "Gratis", img: "Batik Probolinggo Motif Sulur Pao 1.jpg", desc: "Motif tanaman mangga merambat." },
-            { id: 27, name: "Batik Angin Gending", cat: "belanja", loc: "Galeri", lat: -7.78, lng: 113.3, price: 175000, open: "09:00-17:00", t_main: "Kain Rp 175k", t_bike: "Gratis", t_car: "Gratis", img: "Batik Probolinggo Motif Angin Gending.jpg", desc: "Motif garis lengkung tajam simbol angin." },
-            { id: 28, name: "Batik Kali Banger", cat: "belanja", loc: "Sentra Batik", lat: -7.76, lng: 113.22, price: 180000, open: "08:00-17:00", t_main: "Kain Rp 180k", t_bike: "Gratis", t_car: "Gratis", img: "Batik Probolinggo Motif Kota Probolinggo dan Kali Banger.jpg", desc: "Motif legenda Sungai Kali Banger." },
-            { id: 29, name: "Batik Teratai Putih", cat: "belanja", loc: "Butik", lat: -7.76, lng: 113.21, price: 150000, open: "08:00-20:00", t_main: "Kain Rp 150k", t_bike: "Gratis", t_car: "Gratis", img: "Batik Probolinggo Motif Teratai Putih.jpg", desc: "Motif bunga teratai putih lambang kesucian." },
-            { id: 30, name: "Batik Buketan", cat: "belanja", loc: "Butik", lat: -7.76, lng: 113.21, price: 200000, open: "09:00-17:00", t_main: "Kain Rp 200k", t_bike: "Gratis", t_car: "Gratis", img: "Batik Probolinggo Motif Buketan.jpg", desc: "Motif rangkaian bunga gaya pesisiran." }
+            { 
+                id: 26, name: "Batik Sulur Pao", cat: "belanja", loc: "Sentra Batik", lat: -7.76, lng: 113.22, 
+                price: 135000, open: "08:00-21:00", t_main: "Kain Rp 135k", t_bike: "Gratis", t_car: "Gratis", 
+                img: "Batik Probolinggo Motif Sulur Pao 1.jpg", 
+                desc: "Motif Sulur Pao mengangkat ikon kota penghasil mangga. 'Sulur' berarti tanaman merambat, 'Pao' adalah mangga dalam bahasa Madura. Motif ini menampilkan tanaman mangga yang merambat dengan artistik. Pilihan warna yang berani dan tegas mencerminkan karakter budaya masyarakat Probolinggo yang dinamis." 
+            },
+            { 
+                id: 27, name: "Batik Angin Gending", cat: "belanja", loc: "Galeri", lat: -7.78, lng: 113.3, 
+                price: 175000, open: "09:00-17:00", t_main: "Kain Rp 175k", t_bike: "Gratis", t_car: "Gratis", 
+                img: "Batik Probolinggo Motif Angin Gending.jpg", 
+                desc: "Motif ini terinspirasi dari fenomena alam 'Angin Gending', yaitu angin kencang musim kemarau yang bertiup di daerah Gending. Goresan motifnya berupa garis-garis lengkung tajam dan dinamis, menggambarkan pergerakan angin yang kuat namun membawa keseimbangan alam bagi masyarakat setempat." 
+            },
+            { 
+                id: 28, name: "Batik Kali Banger", cat: "belanja", loc: "Sentra Batik", lat: -7.76, lng: 113.22, 
+                price: 180000, open: "08:00-17:00", t_main: "Kain Rp 180k", t_bike: "Gratis", t_car: "Gratis", 
+                img: "Batik Probolinggo Motif Kota Probolinggo dan Kali Banger.jpg", 
+                desc: "Motif yang sangat unik karena merekam sejarah dan legenda Sungai Kali Banger yang membelah kota Probolinggo. Desainnya menggabungkan aliran sungai Kali Banger dengan ikonografi Kota Probolinggo yang dipenuhi buah mangga, menciptakan sebuah peta budaya dalam selembar kain." 
+            },
+            { 
+                id: 29, name: "Batik Teratai Putih", cat: "belanja", loc: "Butik", lat: -7.76, lng: 113.21, 
+                price: 150000, open: "08:00-20:00", t_main: "Kain Rp 150k", t_bike: "Gratis", t_car: "Gratis", 
+                img: "Batik Probolinggo Motif Teratai Putih.jpg", 
+                desc: "Merupakan varian dari Batik Manggur (Mangga Anggur) yang dikombinasikan dengan motif Bunga Teratai Putih dan Ayam Bekisar. Bunga Teratai Putih memiliki makna filosofis yang dalam, melambangkan kesucian, keanggunan, dan jiwa seorang wanita yang cantik, ulet, serta penuh kreativitas." 
+            },
+            { 
+                id: 30, name: "Batik Buketan", cat: "belanja", loc: "Butik", lat: -7.76, lng: 113.21, 
+                price: 200000, open: "09:00-17:00", t_main: "Kain Rp 200k", t_bike: "Gratis", t_car: "Gratis", 
+                img: "Batik Probolinggo Motif Buketan.jpg", 
+                desc: "Motif Buketan mencirikan gaya batik khas pesisiran yang klasik dan mewah. Motif berupa rangkaian bunga (buket) yang indah ini banyak dipengaruhi oleh budaya para pedagang asing (Eropa dan Cina) yang datang ke tanah Jawa pada zaman dahulu, menciptakan akulturasi seni yang anggun dan penuh warna." 
+            }
         ];
 
         $(document).ready(function(){
@@ -251,7 +355,7 @@
 
             // 1. CAROUSEL
             const hero = $('#carousel');
-            let slidesData = db.slice(0, 5);
+            let slidesData = db.sort(()=>0.5-Math.random()).slice(0,5);
             $('.slide').remove();
             slidesData.forEach((item, i) => {
                 hero.prepend(`<div class="slide ${i===0?'active':''}" style="background-image:url('${item.img}')"><div class="slide-content"><h1>${item.name}</h1></div></div>`);
@@ -292,16 +396,11 @@
             render(db);
 
             // 3. UTILS & TOAST
-            function showToast(msg) {
-                $('#toast').text(msg).addClass('show');
-                setTimeout(() => $('#toast').removeClass('show'), 3000);
-            }
-
+            function showToast(msg) { $('#toast').text(msg).addClass('show'); setTimeout(() => $('#toast').removeClass('show'), 3000); }
+            
             if(navigator.geolocation) { navigator.geolocation.getCurrentPosition(p => { userLat = p.coords.latitude; userLng = p.coords.longitude; }); }
             function getDist(lat, lng) {
-                const R = 6371; 
-                const dLat = (lat - userLat) * Math.PI/180;
-                const dLng = (lng - userLng) * Math.PI/180;
+                const R = 6371; const dLat = (lat - userLat) * Math.PI/180; const dLng = (lng - userLng) * Math.PI/180;
                 const a = Math.sin(dLat/2)**2 + Math.cos(userLat*Math.PI/180)*Math.cos(lat*Math.PI/180)*Math.sin(dLng/2)**2;
                 return (R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a))).toFixed(1) + " km";
             }
@@ -320,6 +419,10 @@
                 else { $('#lbl_main').text('Tiket Masuk'); }
 
                 $('#t_main').text(d.t_main); $('#t_bike').text(d.t_bike); $('#t_car').text(d.t_car);
+                
+                // GOOGLE MAPS DIRECT LINK (FIXED)
+                $('#btnMap').attr('href', `https://www.google.com/maps/dir/?api=1&destination=${d.lat},${d.lng}`);
+                
                 $('#modal').fadeIn().css('display','flex');
             });
 
@@ -327,31 +430,15 @@
                 e.stopPropagation();
                 let id = $(this).closest('.card').data('id');
                 $(this).toggleClass('active');
-                
-                if($(this).hasClass('active')) {
-                    if(!favs.includes(id)) favs.push(id);
-                    showToast("Ditambahkan ke Favorit ❤️");
-                } else {
-                    favs = favs.filter(x => x !== id);
-                    showToast("Dihapus dari Favorit 💔");
-                }
+                if($(this).hasClass('active')) { if(!favs.includes(id)) favs.push(id); showToast("Ditambahkan ❤️"); } 
+                else { favs = favs.filter(x => x !== id); showToast("Dihapus 💔"); }
                 localStorage.setItem('favs', JSON.stringify(favs));
             });
 
-            $('#closeModal, .modal-overlay').click(function(e) { if(e.target == this || e.target.id == 'closeModal') $('#modal').fadeOut(); });
-            
             $('.cat-btn').click(function() {
                 $('.cat-btn').removeClass('active'); $(this).addClass('active');
                 let c = $(this).data('c');
-                
-                if(c === 'all') {
-                    render(db);
-                } else if (c === 'fav') {
-                    let favorites = db.filter(x => favs.includes(x.id));
-                    render(favorites);
-                } else {
-                    render(db.filter(x => x.cat === c));
-                }
+                if(c === 'all') render(db); else if(c === 'fav') render(db.filter(x => favs.includes(x.id))); else render(db.filter(x => x.cat === c));
             });
 
             $('#search').on('keyup', function() {
@@ -371,6 +458,8 @@
                     r.onresult = e => $('#search').val(e.results[0][0].transcript).trigger('keyup');
                 } else alert("Browser tidak support suara");
             });
+
+            $('#closeModal, .modal-overlay').click(function(e) { if(e.target == this || e.target.id == 'closeModal') $('#modal').fadeOut(); });
         });
     </script>
 </body>
